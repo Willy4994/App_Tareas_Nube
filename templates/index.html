@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Tareas en la Nube</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Gestor de Tareas en la Nube</h1>
+        <p class="subtitulo">Aplicación personalizada con frontend, backend y base de datos.</p>
+
+        <form action="/crear" method="POST" class="formulario">
+            <input type="text" name="titulo" placeholder="Título de la tarea" required>
+            <textarea name="descripcion" placeholder="Descripción de la tarea"></textarea>
+            <button type="submit">Agregar tarea</button>
+        </form>
+
+        <h2>Lista de tareas</h2>
+
+        {% if tareas %}
+            <div class="lista">
+                {% for tarea in tareas %}
+                    <div class="tarjeta {% if tarea.completada %}completada{% endif %}">
+                        <h3>{{ tarea.titulo }}</h3>
+                        <p>{{ tarea.descripcion }}</p>
+                        <small>Creada: {{ tarea.fecha_creacion.strftime('%d/%m/%Y %H:%M') }}</small>
+
+                        <div class="acciones">
+                            <a href="/completar/{{ tarea.id }}">
+                                {% if tarea.completada %}
+                                    Marcar pendiente
+                                {% else %}
+                                    Marcar completada
+                                {% endif %}
+                            </a>
+                            <a href="/eliminar/{{ tarea.id }}" class="eliminar">Eliminar</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="vacio">No hay tareas registradas todavía.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>
